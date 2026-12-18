@@ -1,0 +1,146 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import logo from "../assets/logo-falcha.webp";
+import { buildContactWaLink } from "../utils/whatsapp.js";
+import { SearchPanel } from "./SearchPanel.jsx";
+import { SearchIcon } from "./SearchIcon.jsx";
+import { WhatsAppIcon } from "./WhatsAppIcon.jsx";
+
+const SECTION_LINKS = [
+  ["tentang", "Tentang"],
+  ["syarat", "Syarat"],
+  ["kontak", "Kontak"],
+];
+
+export function Navbar() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchAreaRef = useRef(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setSearchOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleShortcut = (event) => {
+      const target = event.target;
+      const typing =
+        target instanceof HTMLElement &&
+        (target.matches("input, textarea, select") || target.isContentEditable);
+      if (event.key === "/" && !typing) {
+        event.preventDefault();
+        setMenuOpen(false);
+        setSearchOpen(true);
+      }
+    };
+    document.addEventListener("keydown", handleShortcut);
+    return () => document.removeEventListener("keydown", handleShortcut);
+  }, []);
+
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, []);
+
+  const handleSection = (event, id) => {
+    event.preventDefault();
+    setMenuOpen(false);
+
+    if (location.pathname === "/") {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate("/", { state: { scrollTo: id } });
+    }
+  };
+
+  return (
+    <header className="navbar" id="top">
+      <div className="navbar__inner">
+        <Link
+          className="navbar__logo"
+          to="/"
+          aria-label="Falcha Trans Indonesia"
+        >
+          <img src={logo} alt="Falcha Trans Indonesia" />
+        </Link>
+
+        <nav
+          id="primary-menu"
+          className={`navbar__menu ${menuOpen ? "is-open" : ""}`}
+          aria-label="Navigasi utama"
+        >
+          <NavLink to="/" end>
+            Beranda
+          </NavLink>
+          <NavLink to="/katalog">Katalog</NavLink>
+          {SECTION_LINKS.map(([id, label]) => (
+            <a
+              key={id}
+              href={`/#${id}`}
+              onClick={(event) => handleSection(event, id)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="navbar__actions">
+          <div className="navbar__search-area" ref={searchAreaRef}>
+            <button
+              className="navbar__search-button"
+              type="button"
+              aria-label="Cari mobil"
+              aria-expanded={searchOpen}
+              onClick={() => {
+                setMenuOpen(false);
+                setSearchOpen((current) => !current);
+              }}
+            >
+              <SearchIcon />
+              <span className="navbar__search-label">Cari mobil</span>
+            </button>
+            <SearchPanel
+              open={searchOpen}
+              onClose={() => setSearchOpen(false)}
+              containerRef={searchAreaRef}
+            />
+          </div>
+          <a
+            className="button button--whatsapp navbar__cta"
+            href={buildContactWaLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hubungi via WhatsApp"
+          >
+            <WhatsAppIcon />
+            <span>Hubungi via WhatsApp</span>
+          </a>
+          <button
+            className={`navbar__toggle ${menuOpen ? "is-open" : ""}`}
+            type="button"
+            aria-controls="primary-menu"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+            onClick={() => {
+              setSearchOpen(false);
+              setMenuOpen((current) => !current);
+            }}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
