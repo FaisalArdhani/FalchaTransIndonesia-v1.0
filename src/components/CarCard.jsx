@@ -3,8 +3,14 @@ import { CarImage } from './CarImage.jsx';
 import { formatRupiah } from '../utils/format.js';
 import { buildWaLink } from '../utils/whatsapp.js';
 import { WhatsAppIcon } from './WhatsAppIcon.jsx';
+import {
+  MOTION_DURATION,
+  MOTION_EASE,
+} from '../lib/motion.js';
+import { useBooking } from '../context/BookingContext.jsx';
 
 export function CarCard({ car, onDetail }) {
+  const { openBooking } = useBooking();
   const reduceMotion = useReducedMotion();
   const rotateXValue = useMotionValue(0);
   const rotateYValue = useMotionValue(0);
@@ -36,7 +42,10 @@ export function CarCard({ car, onDetail }) {
         transformPerspective: 900,
       }}
       whileHover={reduceMotion ? undefined : { y: -6 }}
-      transition={{ duration: 0.18, ease: 'easeOut' }}
+      transition={{
+        duration: MOTION_DURATION.card,
+        ease: MOTION_EASE,
+      }}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetTilt}
     >
@@ -52,14 +61,16 @@ export function CarCard({ car, onDetail }) {
       <div className="car-card__body">
         <h3>{car.brand} {car.model}</h3>
         <p className="car-card__price">
-          {formatRupiah(car.price)} <span>/ hari</span>
+          {formatRupiah(car.price)} <span>/ hari · Dalam kota</span>
         </p>
         <div className="car-card__actions">
           <a
             className="button button--whatsapp"
             href={buildWaLink(car)}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={(event) => {
+              event.preventDefault();
+              openBooking(car, event.currentTarget);
+            }}
           >
             <WhatsAppIcon />
             Pesan

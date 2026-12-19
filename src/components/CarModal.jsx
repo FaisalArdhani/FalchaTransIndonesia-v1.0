@@ -6,8 +6,14 @@ import { formatRupiah } from '../utils/format.js';
 import { buildWaLink } from '../utils/whatsapp.js';
 import { CarImage } from './CarImage.jsx';
 import { WhatsAppIcon } from './WhatsAppIcon.jsx';
+import {
+  MOTION_DURATION,
+  MOTION_EASE,
+} from '../lib/motion.js';
+import { useBooking } from '../context/BookingContext.jsx';
 
 export function CarModal({ car, onClose, returnFocusRef }) {
+  const { openBooking } = useBooking();
   const reduceMotion = useReducedMotion();
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
@@ -36,8 +42,21 @@ export function CarModal({ car, onClose, returnFocusRef }) {
       className="modal-backdrop"
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.18 }}
+      exit={{
+        opacity: 0,
+        transition: {
+          duration: reduceMotion
+            ? MOTION_DURATION.reducedFade
+            : MOTION_DURATION.modalOut,
+          ease: MOTION_EASE,
+        },
+      }}
+      transition={{
+        duration: reduceMotion
+          ? MOTION_DURATION.reducedFade
+          : MOTION_DURATION.modalIn,
+        ease: MOTION_EASE,
+      }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -51,8 +70,22 @@ export function CarModal({ car, onClose, returnFocusRef }) {
         tabIndex="-1"
         initial={reduceMotion ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
-        transition={{ duration: reduceMotion ? 0 : 0.22 }}
+        exit={{
+          opacity: 0,
+          y: reduceMotion ? 0 : 24,
+          transition: {
+            duration: reduceMotion
+              ? MOTION_DURATION.reducedFade
+              : MOTION_DURATION.modalOut,
+            ease: MOTION_EASE,
+          },
+        }}
+        transition={{
+          duration: reduceMotion
+            ? MOTION_DURATION.reducedFade
+            : MOTION_DURATION.modalIn,
+          ease: MOTION_EASE,
+        }}
       >
         <button
           ref={closeRef}
@@ -74,6 +107,19 @@ export function CarModal({ car, onClose, returnFocusRef }) {
           <p className="car-modal__category">{car.category}</p>
           <h2 id="car-modal-title">{car.brand} {car.model}</h2>
           <p className="car-modal__price">{formatRupiah(car.price)} / hari</p>
+          <p className="car-modal__price-note">
+            Harga ini untuk dalam kota. Untuk keluar kota, hubungi kami untuk
+            melihat detail harga.
+          </p>
+          <div className="car-modal__package-note">
+            <strong>Paket All-In Dalam Kota</strong>
+            <ul>
+              <li>Unit mobil dan driver</li>
+              <li>BBM dengan batas pemakaian 80 km</li>
+              <li>Uang makan driver Rp 75.000</li>
+              <li>Durasi pemakaian 12 jam</li>
+            </ul>
+          </div>
           <table>
             <tbody>
               <tr><th>Transmisi</th><td>{car.specs.transmission}</td></tr>
@@ -86,8 +132,11 @@ export function CarModal({ car, onClose, returnFocusRef }) {
           <a
             className="button button--whatsapp"
             href={buildWaLink(car)}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={(event) => {
+              event.preventDefault();
+              openBooking(car, returnFocusRef.current);
+              onClose();
+            }}
           >
             <WhatsAppIcon />
             Pesan via WhatsApp

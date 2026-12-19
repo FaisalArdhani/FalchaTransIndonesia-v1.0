@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon.jsx";
 
 const SECTION_LINKS = [
   ["tentang", "Tentang"],
-  ["syarat", "Syarat"],
+  ["cara-pesan", "Cara Pesan"],
   ["kontak", "Kontak"],
 ];
 
@@ -17,11 +17,49 @@ export function Navbar() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("beranda");
   const searchAreaRef = useRef(null);
 
   useEffect(() => {
     setMenuOpen(false);
     setSearchOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (location.pathname !== "/") {
+      setActiveSection("beranda");
+      return undefined;
+    }
+
+    let frameId;
+    const updateActiveSection = () => {
+      const threshold = 120;
+      let nextSection = "beranda";
+
+      ["tentang", "cara-pesan", "kontak"].forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= threshold) {
+          nextSection = id;
+        }
+      });
+
+      setActiveSection(nextSection);
+    };
+
+    const handleScroll = () => {
+      window.cancelAnimationFrame(frameId);
+      frameId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, [location.pathname]);
 
   useEffect(() => {
@@ -54,11 +92,24 @@ export function Navbar() {
   const handleSection = (event, id) => {
     event.preventDefault();
     setMenuOpen(false);
+    setActiveSection(id);
 
     if (location.pathname === "/") {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     } else {
       navigate("/", { state: { scrollTo: id } });
+    }
+  };
+
+  const handleHome = (event) => {
+    event.preventDefault();
+    setMenuOpen(false);
+    setActiveSection("beranda");
+
+    if (location.pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      navigate("/");
     }
   };
 
@@ -78,14 +129,21 @@ export function Navbar() {
           className={`navbar__menu ${menuOpen ? "is-open" : ""}`}
           aria-label="Navigasi utama"
         >
-          <NavLink to="/" end>
+          <Link
+            to="/"
+            className={activeSection === "beranda" ? "active" : ""}
+            aria-current={activeSection === "beranda" ? "page" : undefined}
+            onClick={handleHome}
+          >
             Beranda
-          </NavLink>
+          </Link>
           <NavLink to="/katalog">Katalog</NavLink>
           {SECTION_LINKS.map(([id, label]) => (
             <a
               key={id}
               href={`/#${id}`}
+              className={activeSection === id ? "active" : ""}
+              aria-current={activeSection === id ? "location" : undefined}
               onClick={(event) => handleSection(event, id)}
             >
               {label}

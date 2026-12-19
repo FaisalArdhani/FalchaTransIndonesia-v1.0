@@ -11,7 +11,7 @@ export function CarImage({
 
   useEffect(() => setFailed(false), [src]);
 
-  if (failed) {
+  if (!src || failed) {
     return (
       <div className={`${className} image-fallback`} role="img" aria-label={alt}>
         <svg viewBox="0 0 64 64" aria-hidden="true">

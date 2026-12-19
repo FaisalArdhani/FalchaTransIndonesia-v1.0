@@ -7,6 +7,10 @@ import { useLocalStorage } from '../hooks/useLocalStorage.js';
 import { searchCars } from '../utils/cars.js';
 import { formatRupiah } from '../utils/format.js';
 import { CarImage } from './CarImage.jsx';
+import {
+  MOTION_DURATION,
+  MOTION_EASE,
+} from '../lib/motion.js';
 
 const EMPTY_HISTORY = [];
 const STORAGE_KEY = 'falcha:riwayat-pencarian';
@@ -126,7 +130,12 @@ export function SearchPanel({ open, onClose, containerRef }) {
           initial={reduceMotion ? false : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-          transition={{ duration: reduceMotion ? 0 : 0.18 }}
+          transition={{
+            duration: reduceMotion
+              ? MOTION_DURATION.reducedFade
+              : MOTION_DURATION.search,
+            ease: MOTION_EASE,
+          }}
         >
           <div className="search-panel__top">
             <label htmlFor="navbar-search">Cari mobil</label>

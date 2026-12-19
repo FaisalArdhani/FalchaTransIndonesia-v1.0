@@ -1,18 +1,32 @@
-import { AnimatePresence, motion } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+} from 'motion/react';
 import { CarCard } from './CarCard.jsx';
+import {
+  cardContainerVariants,
+  cardVariants,
+  reducedCardVariants,
+} from '../lib/motion.js';
 
 export function CarGrid({ cars, onDetail }) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <motion.div layout className="car-grid">
+    <motion.div
+      layout
+      className="car-grid"
+      variants={cardContainerVariants}
+      initial="hidden"
+      animate="visible"
+    >
       <AnimatePresence mode="popLayout">
         {cars.map((car) => (
           <motion.div
             layout
             key={car.id}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            variants={reduceMotion ? reducedCardVariants : cardVariants}
           >
             <CarCard car={car} onDetail={onDetail} />
           </motion.div>
