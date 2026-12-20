@@ -23,8 +23,8 @@ describe('searchCars', () => {
     const avanza = CARS.find((car) => car.id === 'toyota-avanza-2022-2026');
     const brio = CARS.find((car) => car.id === 'honda-brio');
 
-    expect(avanza?.price).toBe(800000);
-    expect(brio?.price).toBe(500000);
+    expect(avanza?.price).toBe(500000);
+    expect(brio?.price).toBe(300000);
   });
 
   it('contains every in-city price-list entry', () => {

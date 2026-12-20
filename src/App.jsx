@@ -4,8 +4,6 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar.jsx';
 import { CarModal } from './components/CarModal.jsx';
 import { ScrollManager } from './components/ScrollManager.jsx';
-import { BookingModal } from './components/BookingModal.jsx';
-import { BookingProvider } from './context/BookingContext.jsx';
 import {
   pageVariants,
   reducedPageVariants,
@@ -41,7 +39,7 @@ export default function App() {
   }, []);
 
   return (
-    <BookingProvider>
+    <>
       <a className="skip-link" href="#main-content">Lewati ke konten</a>
       <Navbar onSelectCar={openSearchCar} />
       <ScrollManager />
@@ -62,7 +60,6 @@ export default function App() {
           </Suspense>
         </motion.div>
       </AnimatePresence>
-      <BookingModal />
       <AnimatePresence>
         {searchCar && (
           <CarModal
@@ -73,6 +70,6 @@ export default function App() {
           />
         )}
       </AnimatePresence>
-    </BookingProvider>
+    </>
   );
 }

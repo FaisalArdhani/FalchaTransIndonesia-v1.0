@@ -2,7 +2,7 @@ import { BUSINESS_NAME, WA_NUMBER } from '../config.js';
 import { formatLocalDate } from './date.js';
 
 export function buildWaLink(car) {
-  const message = `Halo ${BUSINESS_NAME}, saya ingin memesan ${car.brand} ${car.model} (${car.category}). Mohon info ketersediaan dan harganya.`;
+  const message = `Halo Falcha Trans, saya tertarik untuk sewa mobil ${car.brand} ${car.model}, bisa untuk info lebih lengkapnya.`;
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 

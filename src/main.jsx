@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import "./styles/global.css";
 import "./styles/design.css?v=20261219";
 import "./styles/card-fixes.css";
+import "./styles/reference-design.css";
 
 const githubPagesRoute = sessionStorage.getItem("falcha:github-pages-route");
 if (githubPagesRoute) {

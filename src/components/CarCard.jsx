@@ -1,13 +1,12 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { CarImage } from './CarImage.jsx';
-import { formatRupiah } from '../utils/format.js';
+import { formatPassengerCapacity, formatRupiah } from '../utils/format.js';
 import { buildWaLink } from '../utils/whatsapp.js';
 import { WhatsAppIcon } from './WhatsAppIcon.jsx';
 import {
   MOTION_DURATION,
   MOTION_EASE,
 } from '../lib/motion.js';
-import { useBooking } from '../context/BookingContext.jsx';
 
 // Efek tilt/hover hanya untuk perangkat dengan mouse. Di layar sentuh efek ini
 // dimatikan total supaya tidak ada transform 3D yang menetap setelah disentuh.
@@ -16,7 +15,6 @@ const canHover = () =>
   window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 export function CarCard({ car, onDetail }) {
-  const { openBooking } = useBooking();
   const reduceMotion = useReducedMotion();
   const tiltEnabled = !reduceMotion && canHover();
   const rotateXValue = useMotionValue(0);
@@ -68,21 +66,26 @@ export function CarCard({ car, onDetail }) {
         <span className="car-card__chip">{car.category}</span>
       </div>
       <div className="car-card__body">
-        <div className="car-card__text">
-          <h3 title={fullName}>{shortName}</h3>
-          {car.variant ? <p className="car-card__variant">{car.variant}</p> : null}
+        <div className="car-card__heading">
+          <div className="car-card__identity">
+            <h3 title={fullName}>{shortName}</h3>
+            {car.variant ? <p className="car-card__variant">{car.variant}</p> : null}
+          </div>
           <p className="car-card__price">
-            {formatRupiah(car.price)} <span>/ hari · Dalam kota</span>
+            {formatRupiah(car.price)} <span>/ hari | Unit + Driver</span>
           </p>
         </div>
+        <ul className="car-card__specs" aria-label={`Spesifikasi ${fullName}`}>
+          <li><span>Driver</span><strong>Termasuk</strong></li>
+          <li><span>Penumpang</span><strong>{formatPassengerCapacity(car.specs.seats)}</strong></li>
+          <li><span>Durasi</span><strong>12 jam</strong></li>
+        </ul>
         <div className="car-card__actions">
           <a
             className="button button--whatsapp"
             href={buildWaLink(car)}
-            onClick={(event) => {
-              event.preventDefault();
-              openBooking(car, event.currentTarget);
-            }}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <WhatsAppIcon />
             Pesan

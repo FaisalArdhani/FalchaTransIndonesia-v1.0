@@ -1073,6 +1073,11 @@ h3 {
   color: #ff7ba6;
 }
 
+.footer-socials__link--facebook:hover {
+  border-color: #1877f2;
+  color: #70a7ff;
+}
+
 .footer-contact a {
   margin-top: 4px;
   color: var(--orange);
@@ -1433,7 +1438,7 @@ h3 {
     top: 64px;
     right: 0;
     left: 0;
-    display: none;
+    display: flex;
     margin-left: 0;
     flex-direction: column;
     align-items: stretch;
@@ -1441,10 +1446,27 @@ h3 {
     padding: 14px 20px 22px;
     background: #0b2528;
     border-bottom: 1px solid rgba(91, 188, 185, 0.28);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition:
+      max-height 260ms ease,
+      opacity 200ms ease,
+      transform 260ms ease,
+      padding 260ms ease,
+      visibility 0s linear 260ms;
   }
 
   .navbar__menu.is-open {
-    display: flex;
+    max-height: 420px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
   }
 
   .navbar__menu a {

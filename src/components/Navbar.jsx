@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-// Navbar berlatar gelap, jadi memakai logo dengan tulisan "INDONESIA" berwarna putih.
-import logo from "../assets/logo-falcha-light.webp";
+import logo from "../assets/logo-falcha.webp";
 import { buildContactWaLink } from "../utils/whatsapp.js";
 import { SearchPanel } from "./SearchPanel.jsx";
 import { SearchIcon } from "./SearchIcon.jsx";

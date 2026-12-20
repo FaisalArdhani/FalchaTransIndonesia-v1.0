@@ -6,6 +6,7 @@ import {
 } from '../config.js';
 import { buildContactWaLink } from '../utils/whatsapp.js';
 import { EmailIcon } from './EmailIcon.jsx';
+import { FacebookIcon } from './FacebookIcon.jsx';
 import { InstagramIcon } from './InstagramIcon.jsx';
 import { WhatsAppIcon } from './WhatsAppIcon.jsx';
 
@@ -72,6 +73,16 @@ export function Footer() {
                 title="Instagram"
               >
                 <InstagramIcon size={22} />
+              </a>
+              <a
+                className="footer-socials__link footer-socials__link--facebook"
+                href="https://web.facebook.com/profile.php?id=61597370352937"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Kunjungi Facebook Falcha Trans Indonesia"
+                title="Facebook"
+              >
+                <FacebookIcon size={22} />
               </a>
             </div>
           </div>

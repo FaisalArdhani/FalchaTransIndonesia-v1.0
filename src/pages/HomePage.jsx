@@ -29,7 +29,7 @@ import {
 } from '../lib/motion.js';
 
 const ABOUT_PLACEHOLDER =
-  'https://placehold.co/1200x900/eaf5f5/16282c?text=Falcha+Trans+Indonesia';
+  'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=85';
 const MAP_ADDRESS =
   'Jl. H. Embang Jaya No. 13, RT.004/RW.003, Sukaasih, Kec. Tangerang, Kota Tangerang, Banten 15111';
 const MAP_LINK = 'https://maps.app.goo.gl/QXVq3vc7EeUEQwaX8';
@@ -189,7 +189,7 @@ export function HomePage() {
                 alt="Perjalanan bersama Falcha Trans Indonesia"
                 fallbackLabel="Falcha Trans Indonesia"
               />
-              <span className="about-grid__badge">Falcha<br />Trans</span>
+              <span className="about-grid__badge"><strong>Siap jalan</strong><small>Unit dicek sebelum diserahkan</small></span>
             </div>
             <div className="about-grid__content">
               <SectionHeading
