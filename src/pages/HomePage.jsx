@@ -1,23 +1,19 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { CARS } from '../data/cars.js';
-import heroCarImage from '../assets/hero-car.png';
-import {
-  BUSINESS_NAME,
-  CONTACT_TEXT,
-  EMAIL_ADDRESS,
-} from '../config.js';
-import { CarGrid } from '../components/CarGrid.jsx';
-import { CarImage } from '../components/CarImage.jsx';
-import { CarModal } from '../components/CarModal.jsx';
-import { Footer } from '../components/Footer.jsx';
-import { PageMeta } from '../components/PageMeta.jsx';
-import { SectionHeading } from '../components/SectionHeading.jsx';
-import { ScrollReveal } from '../components/ScrollReveal.jsx';
-import { WhatsAppIcon } from '../components/WhatsAppIcon.jsx';
-import { EmailIcon } from '../components/EmailIcon.jsx';
-import { buildContactWaLink } from '../utils/whatsapp.js';
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { CARS } from "../data/cars.js";
+import heroCarImage from "../assets/hero-car.png";
+import { BUSINESS_NAME, CONTACT_TEXT, EMAIL_ADDRESS } from "../config.js";
+import { CarGrid } from "../components/CarGrid.jsx";
+import { CarImage } from "../components/CarImage.jsx";
+import { CarModal } from "../components/CarModal.jsx";
+import { Footer } from "../components/Footer.jsx";
+import { PageMeta } from "../components/PageMeta.jsx";
+import { SectionHeading } from "../components/SectionHeading.jsx";
+import { ScrollReveal } from "../components/ScrollReveal.jsx";
+import { WhatsAppIcon } from "../components/WhatsAppIcon.jsx";
+import { EmailIcon } from "../components/EmailIcon.jsx";
+import { buildContactWaLink } from "../utils/whatsapp.js";
 import {
   heroContainerVariants,
   heroItemVariants,
@@ -26,15 +22,18 @@ import {
   reducedHeroContainerVariants,
   reducedHeroItemVariants,
   reducedHeroVisualVariants,
-} from '../lib/motion.js';
+} from "../lib/motion.js";
 
+// CATATAN: foto ini dari Unsplash. Ganti dengan foto asli klien (simpan di src/assets,
+// lalu import seperti hero-car.png). Jika tetap memakai link luar, domainnya harus
+// diizinkan di img-src pada Content-Security-Policy (public/_headers atau vercel.json).
 const ABOUT_PLACEHOLDER =
-  'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=85';
+  "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=85";
 const MAP_ADDRESS =
-  'Jl. H. Embang Jaya No. 13, RT.004/RW.003, Sukaasih, Kec. Tangerang, Kota Tangerang, Banten 15111';
-const MAP_LINK = 'https://maps.app.goo.gl/QXVq3vc7EeUEQwaX8';
+  "Jl. H. Embang Jaya No. 13, RT.004/RW.003, Sukaasih, Kec. Tangerang, Kota Tangerang, Banten 15111";
+const MAP_LINK = "https://maps.app.goo.gl/QXVq3vc7EeUEQwaX8";
 const MAP_EMBED_URL =
-  'https://www.google.com/maps?q=-6.1729839,106.6372149&z=17&output=embed';
+  "https://www.google.com/maps?q=-6.1729839,106.6372149&z=17&output=embed";
 
 export function HomePage() {
   const reduceMotion = useReducedMotion();
@@ -108,7 +107,9 @@ export function HomePage() {
                 reduceMotion ? reducedHeroItemVariants : heroItemVariants
               }
             >
-              Mobil siap jalan,<br />rencana tetap ringan.
+              Mobil siap jalan,
+              <br />
+              rencana tetap ringan.
             </motion.h1>
             <motion.p
               variants={
@@ -150,7 +151,7 @@ export function HomePage() {
               }
             >
               <span>Pilih kategori</span>
-              {['City Car', 'MPV', 'SUV'].map((category) => (
+              {["City Car", "MPV", "SUV"].map((category) => (
                 <Link
                   key={category}
                   to={`/katalog?kategori=${encodeURIComponent(category)}`}
@@ -189,7 +190,10 @@ export function HomePage() {
                 alt="Perjalanan bersama Falcha Trans Indonesia"
                 fallbackLabel="Falcha Trans Indonesia"
               />
-              <span className="about-grid__badge"><strong>Siap jalan</strong><small>Unit dicek sebelum diserahkan</small></span>
+              <span className="about-grid__badge">
+                <strong>Siap jalan</strong>
+                <small>Unit dicek sebelum diserahkan</small>
+              </span>
             </div>
             <div className="about-grid__content">
               <SectionHeading
@@ -197,14 +201,20 @@ export function HomePage() {
                 title="Sederhana dari awal sampai jalan"
               />
               <p>
-                Falcha Trans Indonesia membantu Anda memilih mobil sesuai kebutuhan
-                perjalanan. Informasi harga dan ketersediaan dikonfirmasi langsung
-                agar pilihan tetap jelas.
+                Falcha Trans Indonesia membantu Anda memilih mobil sesuai
+                kebutuhan perjalanan. Informasi harga dan ketersediaan
+                dikonfirmasi langsung agar pilihan tetap jelas.
               </p>
               <ul className="about-grid__points">
-                <li><span>✓</span> Pilihan mobil untuk kebutuhan yang berbeda</li>
-                <li><span>✓</span> Harga dan ketersediaan dikonfirmasi langsung</li>
-                <li><span>✓</span> Pemesanan mudah melalui WhatsApp</li>
+                <li>
+                  <span>✓</span> Pilihan mobil untuk kebutuhan yang berbeda
+                </li>
+                <li>
+                  <span>✓</span> Harga dan ketersediaan dikonfirmasi langsung
+                </li>
+                <li>
+                  <span>✓</span> Pemesanan mudah melalui WhatsApp
+                </li>
               </ul>
             </div>
           </div>
@@ -218,32 +228,37 @@ export function HomePage() {
           <SectionHeading
             eyebrow="Cara pesan"
             title="Tiga langkah sampai mobil siap"
-            text="Pemesanan dibuat sederhana agar Anda bisa cepat mengonfirmasi perjalanan."
+            text="Pemesanan dibuat sederhana: pilih mobil, chat kami, lalu konfirmasi perjalanan Anda."
           />
           <div className="booking-steps">
             <article>
               <span className="booking-steps__number">1</span>
               <h3>Pilih mobil</h3>
-              <p>Lihat daftar mobil, harga dalam kota, dan detail unit yang Anda butuhkan.</p>
+              <p>
+                Lihat daftar mobil, harga dalam kota, dan detail unit yang Anda
+                butuhkan.
+              </p>
             </article>
             <article>
               <span className="booking-steps__number">2</span>
-              <h3>Isi form pemesanan</h3>
-              <p>Masukkan nama, kontak, tujuan, tanggal, dan catatan perjalanan.</p>
+              <h3>Klik Pesan</h3>
+              <p>
+                Anda langsung diarahkan ke WhatsApp dengan pesan yang sudah
+                berisi nama mobil pilihan Anda.
+              </p>
             </article>
             <article>
               <span className="booking-steps__number">3</span>
-              <h3>Kirim lewat WhatsApp</h3>
-              <p>Pesan otomatis terbentuk, lalu kirim dan konfirmasi ketersediaan kepada kami.</p>
+              <h3>Konfirmasi lewat chat</h3>
+              <p>
+                Sampaikan tanggal, tujuan, dan jumlah penumpang. Kami konfirmasi
+                ketersediaan dan harganya.
+              </p>
             </article>
           </div>
         </ScrollReveal>
 
-        <ScrollReveal
-          className="dark-section"
-          id="kontak"
-          delay={0.08}
-        >
+        <ScrollReveal className="dark-section" id="kontak" delay={0.08}>
           <div className="contact">
             <div className="contact-card">
               <div className="contact-card__copy">
@@ -270,7 +285,7 @@ export function HomePage() {
                   <a
                     className="button button--email"
                     href={`mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
-                      'Informasi Sewa Mobil Falcha Trans',
+                      "Informasi Sewa Mobil Falcha Trans",
                     )}`}
                   >
                     <EmailIcon />

@@ -50,7 +50,7 @@ export const CARS = [
     price: 300000,
     imageFile: 'Toyota Agya.png',
     seats: '5 orang',
-    fuel: 'RON 92+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'toyota-ayla',
@@ -60,7 +60,7 @@ export const CARS = [
     price: 300000,
     imageFile: 'Toyota Ayla.png',
     seats: '5 orang',
-    fuel: 'RON 92+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'honda-brio',
@@ -70,7 +70,7 @@ export const CARS = [
     price: 300000,
     imageFile: 'Honda Brio.png',
     seats: '5 orang',
-    fuel: 'RON 92+',
+    fuel: 'Bensin',
     featured: true,
   }),
   car({
@@ -81,7 +81,7 @@ export const CARS = [
     price: 350000,
     imageFile: 'Daihatsu Calya.png',
     seats: '7 orang',
-    fuel: 'RON 92+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'toyota-sigra',
@@ -91,7 +91,7 @@ export const CARS = [
     price: 350000,
     imageFile: 'Toyota Sigra.png',
     seats: '7 orang',
-    fuel: 'RON 92+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'toyota-grand-avanza-2016-2021',
@@ -103,7 +103,7 @@ export const CARS = [
     price: 350000,
     imageFile: 'Toyota Avanza.png',
     seats: '7 orang',
-    fuel: 'RON 90+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'daihatsu-xenia-2016-2021',
@@ -115,7 +115,7 @@ export const CARS = [
     price: 350000,
     imageFile: 'Daihatsu Xenia.png',
     seats: '7 orang',
-    fuel: 'RON 91+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'toyota-avanza-2022-2026',
@@ -127,7 +127,7 @@ export const CARS = [
     price: 500000,
     imageFile: 'All New Toyota Avanza.png',
     seats: '7 orang',
-    fuel: 'RON 90+',
+    fuel: 'Bensin',
     featured: true,
   }),
   car({
@@ -140,7 +140,7 @@ export const CARS = [
     price: 500000,
     imageFile: 'All New Daihatsu Xenia.png',
     seats: '7 orang',
-    fuel: 'RON 91+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'mitsubishi-xpander-2022-2026',
@@ -152,7 +152,7 @@ export const CARS = [
     price: 500000,
     imageFile: 'Mitsubishi Xpander.png',
     seats: '7 orang',
-    fuel: 'RON 90+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'suzuki-ertiga-2022-2026',
@@ -164,7 +164,7 @@ export const CARS = [
     price: 500000,
     imageFile: 'Suzuki Ertiga.png',
     seats: '7 orang',
-    fuel: 'RON 91+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'hyundai-stargazer',
@@ -174,7 +174,7 @@ export const CARS = [
     price: 500000,
     imageFile: 'Hyundai Stargazer.png',
     seats: '7 orang',
-    fuel: 'RON 92+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'hyundai-creta',
@@ -184,7 +184,7 @@ export const CARS = [
     price: 500000,
     imageFile: 'Hyundai Creta.png',
     seats: '5 orang',
-    fuel: 'RON 92+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'toyota-innova-reborn-facelift',
@@ -222,7 +222,7 @@ export const CARS = [
     price: 850000,
     imageFile: 'Toyota Innova Zenix G.png',
     seats: '7 orang',
-    fuel: 'RON 91+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'toyota-innova-zenix-g-hybrid',
@@ -234,7 +234,7 @@ export const CARS = [
     price: 900000,
     imageFile: 'Toyota Innova Zenix G Hybrid.png',
     seats: '7 orang',
-    fuel: 'Hybrid (RON 91+ + Listrik)',
+    fuel: 'Bensin/Listrik',
   }),
   car({
     id: 'toyota-innova-zenix-q',
@@ -246,7 +246,7 @@ export const CARS = [
     price: 1200000,
     imageFile: 'Toyota Innova Q Hybird.png',
     seats: '7 orang',
-    fuel: 'Hybrid (RON 91+ + Listrik)',
+    fuel: 'Bensin/Listrik',
   }),
   car({
     id: 'toyota-fortuner',
@@ -287,7 +287,7 @@ export const CARS = [
     price: 1200000,
     imageFile: 'Toyota Voxy.png',
     seats: '7 orang',
-    fuel: 'RON 91+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'toyota-alphard-transformer-gen-3',
@@ -299,7 +299,7 @@ export const CARS = [
     price: 2400000,
     imageFile: 'Toyota Alphard Transformer Gen 3.png',
     seats: '7 orang',
-    fuel: 'RON 91+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'toyota-alphard-facelift-gen-3',
@@ -311,7 +311,7 @@ export const CARS = [
     price: 2750000,
     imageFile: 'Toyota Alphard Facelift.png',
     seats: '7 orang',
-    fuel: 'RON 91+',
+    fuel: 'Bensin',
   }),
   car({
     id: 'toyota-vellfire',
@@ -320,7 +320,7 @@ export const CARS = [
     category: 'MPV',
     price: 2750000,
     seats: '7 orang',
-    fuel: 'Bensin / Hybrid (tergantung varian)',
+    fuel: 'Bensin/Listrik',
   }),
   car({
     id: 'toyota-alphard-hybrid-gen-4',
@@ -332,7 +332,7 @@ export const CARS = [
     price: 3000000,
     imageFile: 'All New Toyota Alphard Hybrid.png',
     seats: '7 orang',
-    fuel: 'Hybrid (RON 91+ + Listrik)',
+    fuel: 'Bensin/Listrik',
   }),
   car({
     id: 'toyota-hiace-commuter-14',

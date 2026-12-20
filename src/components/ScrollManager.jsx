@@ -6,11 +6,25 @@ export function ScrollManager() {
 
   useEffect(() => {
     if (location.pathname === '/' && location.state?.scrollTo) {
-      window.requestAnimationFrame(() => {
-        document
-          .getElementById(location.state.scrollTo)
-          ?.scrollIntoView({ behavior: 'smooth' });
-      });
+      const targetId = location.state.scrollTo;
+      let frameId;
+      let attempts = 0;
+
+      const scrollWhenReady = () => {
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        attempts += 1;
+        if (attempts < 240) {
+          frameId = window.requestAnimationFrame(scrollWhenReady);
+        }
+      };
+
+      frameId = window.requestAnimationFrame(scrollWhenReady);
+      return () => window.cancelAnimationFrame(frameId);
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
