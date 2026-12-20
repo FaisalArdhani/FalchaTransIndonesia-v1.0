@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import logo from "../assets/logo-falcha.webp";
+// Navbar berlatar gelap, jadi memakai logo dengan tulisan "INDONESIA" berwarna putih.
+import logo from "../assets/logo-falcha-light.webp";
 import { buildContactWaLink } from "../utils/whatsapp.js";
 import { SearchPanel } from "./SearchPanel.jsx";
 import { SearchIcon } from "./SearchIcon.jsx";
@@ -12,7 +13,7 @@ const SECTION_LINKS = [
   ["kontak", "Kontak"],
 ];
 
-export function Navbar() {
+export function Navbar({ onSelectCar }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -170,6 +171,7 @@ export function Navbar() {
               open={searchOpen}
               onClose={() => setSearchOpen(false)}
               containerRef={searchAreaRef}
+              onSelectCar={onSelectCar}
             />
           </div>
           <a

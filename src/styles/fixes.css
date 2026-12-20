@@ -1,0 +1,149 @@
+/* ==========================================================
+   fixes.css — dimuat PALING AKHIR di main.jsx (setelah global.css dan design.css)
+   Isi: (1) warna teks yang aman dibaca, (2) kartu mobil rapi di semua layar,
+   (3) perbaikan kecil hero dan tombol.
+   ========================================================== */
+
+/* ---------- 1) Palet: warna gelap untuk TEKS harus lolos kontras WCAG AA ---------- */
+/* design.css mengganti kedua nilai ini menjadi lebih terang (kontras sekitar 3:1).
+   Versi di bawah sama dengan palet klien dan aman untuk teks kecil di latar terang. */
+:root {
+  --teal-dark: #1f7a84;
+  --orange-dark: #a85f00;
+}
+
+/* Di latar GELAP (hero) pakai oranye terang, bukan oranye tua */
+.hero__kicker {
+  color: var(--orange);
+}
+
+.button--outline-light {
+  color: var(--orange);
+}
+
+.button--outline-light:hover {
+  color: var(--orange);
+}
+
+/* Teks putih di atas hijau WhatsApp saat hover kontrasnya rendah: pertahankan teks gelap */
+.button--whatsapp:hover {
+  color: #073b1c;
+}
+
+/* ---------- 2) Kartu mobil: sama tinggi, tombol sejajar ---------- */
+.car-grid {
+  align-items: stretch;
+}
+
+/* Pembungkus dari CarGrid.jsx: mengisi tinggi baris dan meneruskannya ke kartu */
+.car-grid__item {
+  display: flex;
+  min-width: 0;
+}
+
+.car-grid .car-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  isolation: isolate; /* cegah bug clipping overflow + radius di sebagian browser HP */
+}
+
+.car-grid .car-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.car-grid .car-card__text {
+  flex: 1;
+}
+
+.car-grid .car-card__actions {
+  margin-top: auto; /* tombol menempel ke dasar kartu */
+}
+
+/* ---------- 3) Foto kartu: tidak bisa bergeser keluar kotak ---------- */
+.car-grid .car-card__media {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.car-grid .car-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+/* Zoom hover hanya untuk perangkat dengan mouse */
+.car-grid .car-card:hover .car-card__image {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .car-grid .car-card:hover .car-card__image {
+    transform: scale(1.04);
+  }
+}
+
+.car-grid .car-card__chip {
+  z-index: 1;
+}
+
+/* ---------- 4) Judul, varian, dan harga ---------- */
+.car-card__variant {
+  margin: -4px 0 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  .car-grid .car-card h3 {
+    /* aturan lama: font 1.2rem + max-width 96px => nama terpecah 3-4 baris */
+    max-width: none;
+    margin-bottom: 6px;
+    font-size: 1rem;
+    line-height: 1.25;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .car-card__variant {
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+
+  /* "/ hari · Dalam kota" selalu di baris sendiri => tinggi blok harga konsisten */
+  .car-grid .car-card__price {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+  }
+
+  .car-grid .car-card__price span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.72rem;
+  }
+
+  .car-grid .car-card__actions .button {
+    min-height: 40px;
+  }
+}

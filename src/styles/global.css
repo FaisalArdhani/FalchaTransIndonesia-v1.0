@@ -947,7 +947,7 @@ h3 {
 
 .footer-main {
   display: grid;
-  grid-template-columns: 1.5fr 0.7fr 1fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr) minmax(0, 1fr);
   gap: 72px;
   padding-bottom: 48px;
 }
@@ -1000,11 +1000,41 @@ h3 {
   transition: color 180ms ease;
 }
 
-.footer-contact a.footer-email {
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-contact .footer-socials__link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: rgba(255, 255, 255, 0.68);
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 0;
+  font-size: 0;
+  font-weight: 400;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.82);
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.footer-socials__link:hover {
+  border-color: var(--teal);
+  background: rgba(123, 196, 201, 0.12);
+  color: var(--teal);
+}
+
+.footer-socials__link--whatsapp:hover {
+  border-color: var(--whatsapp);
+  color: var(--whatsapp);
+}
+
+.footer-socials__link--instagram:hover {
+  border-color: #e1306c;
+  color: #ff7ba6;
 }
 
 .footer-contact a {

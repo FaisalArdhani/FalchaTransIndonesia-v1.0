@@ -30,4 +30,30 @@ describe('searchCars', () => {
   it('contains every in-city price-list entry', () => {
     expect(CARS).toHaveLength(37);
   });
+
+  it('can still find a car by its variant or year', () => {
+    expect(searchCars('facelift', CARS).map((car) => car.id)).toContain(
+      'toyota-alphard-facelift-gen-3',
+    );
+    expect(searchCars('2016', CARS).map((car) => car.id)).toContain(
+      'daihatsu-xenia-2016-2021',
+    );
+  });
+});
+
+describe('car data', () => {
+  it('has exactly four featured cars to fill the home grid', () => {
+    expect(CARS.filter((car) => car.featured)).toHaveLength(4);
+  });
+
+  it('has unique ids', () => {
+    expect(new Set(CARS.map((car) => car.id)).size).toBe(CARS.length);
+  });
+
+  it('keeps the full model name equal to short name + variant', () => {
+    CARS.filter((car) => car.short).forEach((car) => {
+      const rebuilt = `${car.short} ${car.variant}`.trim();
+      expect(car.model, car.id).toBe(rebuilt);
+    });
+  });
 });

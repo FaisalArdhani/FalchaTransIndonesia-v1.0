@@ -1,0 +1,126 @@
+/* ==========================================================
+   card-fixes.css
+   Impor SETELAH global.css dan design.css (taruh impor paling akhir
+   di main.jsx), supaya aturan di sini menang.
+   Selector dibuat lebih spesifik (.car-grid .car-card ...) agar tidak
+   bentrok dengan aturan lama.
+   ========================================================== */
+
+/* ---------- 1) Kartu sama tinggi, tombol selalu di dasar ---------- */
+.car-grid {
+  align-items: stretch;
+}
+
+/* Pembungkus dari CarGrid.jsx: mengisi tinggi baris dan meneruskannya ke kartu */
+.car-grid__item {
+  display: flex;
+  min-width: 0;
+}
+
+.car-grid .car-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  isolation: isolate; /* cegah bug clipping overflow + radius di sebagian browser HP */
+}
+
+.car-grid .car-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.car-grid .car-card__text {
+  flex: 1;
+}
+
+.car-grid .car-card__actions {
+  margin-top: auto; /* tombol menempel ke dasar kartu */
+}
+
+/* ---------- 2) Foto stabil: tidak bisa bergeser keluar kotak ---------- */
+.car-grid .car-card__media {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.car-grid .car-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+/* Zoom hanya untuk perangkat dengan mouse; di layar sentuh tidak ada transform */
+.car-grid .car-card:hover .car-card__image {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .car-grid .car-card:hover .car-card__image {
+    transform: scale(1.04);
+  }
+}
+
+/* Chip kategori selalu di atas foto */
+.car-grid .car-card__chip {
+  z-index: 1;
+}
+
+/* ---------- 3) Judul dan harga rapi di HP ---------- */
+.car-card__variant {
+  margin: -6px 0 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  .car-grid .car-card h3 {
+    /* aturan lama: font 1.2rem + max-width 96px => nama terpecah 3-4 baris */
+    max-width: none;
+    margin-bottom: 6px;
+    font-size: 1rem;
+    line-height: 1.25;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .car-card__variant {
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
+  }
+
+  /* "/ hari · Dalam kota" selalu di baris sendiri => tinggi blok harga konsisten */
+  .car-grid .car-card__price {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+  }
+
+  .car-grid .car-card__price span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.72rem;
+  }
+
+  .car-grid .car-card__actions .button {
+    min-height: 40px;
+  }
+}

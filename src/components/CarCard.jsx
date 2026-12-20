@@ -9,16 +9,23 @@ import {
 } from '../lib/motion.js';
 import { useBooking } from '../context/BookingContext.jsx';
 
+// Efek tilt/hover hanya untuk perangkat dengan mouse. Di layar sentuh efek ini
+// dimatikan total supaya tidak ada transform 3D yang menetap setelah disentuh.
+const canHover = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 export function CarCard({ car, onDetail }) {
   const { openBooking } = useBooking();
   const reduceMotion = useReducedMotion();
+  const tiltEnabled = !reduceMotion && canHover();
   const rotateXValue = useMotionValue(0);
   const rotateYValue = useMotionValue(0);
   const rotateX = useSpring(rotateXValue, { stiffness: 240, damping: 24 });
   const rotateY = useSpring(rotateYValue, { stiffness: 240, damping: 24 });
 
   const handlePointerMove = (event) => {
-    if (reduceMotion || event.pointerType === 'touch') return;
+    if (event.pointerType !== 'mouse') return;
 
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
@@ -33,36 +40,41 @@ export function CarCard({ car, onDetail }) {
     rotateYValue.set(0);
   };
 
+  // Nama lengkap (untuk title/alt) tetap brand + model. Di kartu ditampilkan nama
+  // pendek (car.short) dan keterangan varian/tahun (car.variant) di baris terpisah.
+  const fullName = `${car.brand} ${car.model}`;
+  const shortName = `${car.brand} ${car.short ?? car.model}`;
+
   return (
     <motion.article
       className="car-card"
-      style={{
-        rotateX,
-        rotateY,
-        transformPerspective: 900,
-      }}
-      whileHover={reduceMotion ? undefined : { y: -6 }}
+      // Style 3D hanya dipasang untuk mouse; di HP tidak ada transform sama sekali.
+      style={tiltEnabled ? { rotateX, rotateY, transformPerspective: 900 } : undefined}
+      whileHover={tiltEnabled ? { y: -6 } : undefined}
       transition={{
         duration: MOTION_DURATION.card,
         ease: MOTION_EASE,
       }}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetTilt}
+      onPointerMove={tiltEnabled ? handlePointerMove : undefined}
+      onPointerLeave={tiltEnabled ? resetTilt : undefined}
     >
       <div className="car-card__media">
         <CarImage
           className="car-card__image"
           src={car.image}
-          alt={`${car.brand} ${car.model}`}
-          fallbackLabel={`${car.brand} ${car.model}`}
+          alt={fullName}
+          fallbackLabel={shortName}
         />
         <span className="car-card__chip">{car.category}</span>
       </div>
       <div className="car-card__body">
-        <h3>{car.brand} {car.model}</h3>
-        <p className="car-card__price">
-          {formatRupiah(car.price)} <span>/ hari · Dalam kota</span>
-        </p>
+        <div className="car-card__text">
+          <h3 title={fullName}>{shortName}</h3>
+          {car.variant ? <p className="car-card__variant">{car.variant}</p> : null}
+          <p className="car-card__price">
+            {formatRupiah(car.price)} <span>/ hari · Dalam kota</span>
+          </p>
+        </div>
         <div className="car-card__actions">
           <a
             className="button button--whatsapp"

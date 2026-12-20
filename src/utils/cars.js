@@ -13,9 +13,13 @@ export function searchCars(query, source = CARS) {
     return source;
   }
 
-  return source.filter((car) =>
-    [car.brand, car.model, car.category]
-      .map(normalize)
-      .some((field) => field.includes(normalizedQuery)),
-  );
+  const queryTerms = normalizedQuery.split(' ');
+
+  return source.filter((car) => {
+    const searchableText = normalize(
+      [car.brand, car.model, car.category].filter(Boolean).join(' '),
+    );
+
+    return queryTerms.every((term) => searchableText.includes(term));
+  });
 }

@@ -15,7 +15,7 @@ import {
 const EMPTY_HISTORY = [];
 const STORAGE_KEY = 'falcha:riwayat-pencarian';
 
-export function SearchPanel({ open, onClose, containerRef }) {
+export function SearchPanel({ open, onClose, containerRef, onSelectCar }) {
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
   const inputRef = useRef(null);
@@ -89,7 +89,7 @@ export function SearchPanel({ open, onClose, containerRef }) {
   const openCar = (car) => {
     saveHistory(`${car.brand} ${car.model}`);
     onClose();
-    navigate(`/katalog?mobil=${car.id}`);
+    onSelectCar(car, containerRef.current?.querySelector('.navbar__search-button'));
   };
 
   const handleKeyDown = (event) => {

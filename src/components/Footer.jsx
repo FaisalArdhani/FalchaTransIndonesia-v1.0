@@ -3,10 +3,11 @@ import logo from '../assets/logo-falcha.webp';
 import {
   BUSINESS_NAME,
   EMAIL_ADDRESS,
-  WA_NUMBER,
 } from '../config.js';
 import { buildContactWaLink } from '../utils/whatsapp.js';
 import { EmailIcon } from './EmailIcon.jsx';
+import { InstagramIcon } from './InstagramIcon.jsx';
+import { WhatsAppIcon } from './WhatsAppIcon.jsx';
 
 export function Footer() {
   const scrollToTop = (event) => {
@@ -41,23 +42,38 @@ export function Footer() {
 
           <div className="footer-contact">
             <h3>Hubungi Kami</h3>
-            <p>Pesan dan konfirmasi lewat WhatsApp</p>
-            <a
-              href={buildContactWaLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              +62 {WA_NUMBER.slice(2, 5)}-{WA_NUMBER.slice(5, 9)}-{WA_NUMBER.slice(9)}
-            </a>
-            <a
-              className="footer-email"
-              href={`mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
-                'Informasi Sewa Mobil Falcha Trans',
-              )}`}
-            >
-              <EmailIcon />
-              {EMAIL_ADDRESS}
-            </a>
+            <div className="footer-socials" aria-label="Kontak dan media sosial">
+              <a
+                className="footer-socials__link footer-socials__link--whatsapp"
+                href={buildContactWaLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Hubungi kami lewat WhatsApp"
+                title="WhatsApp"
+              >
+                <WhatsAppIcon size={22} />
+              </a>
+              <a
+                className="footer-socials__link"
+                href={`mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
+                  'Informasi Sewa Mobil Falcha Trans',
+                )}`}
+                aria-label={`Kirim email ke ${EMAIL_ADDRESS}`}
+                title="Email"
+              >
+                <EmailIcon size={22} />
+              </a>
+              <a
+                className="footer-socials__link footer-socials__link--instagram"
+                href="https://www.instagram.com/falchatrans_indonesia/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Kunjungi Instagram Falcha Trans Indonesia"
+                title="Instagram"
+              >
+                <InstagramIcon size={22} />
+              </a>
+            </div>
           </div>
         </div>
 
