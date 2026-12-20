@@ -24,9 +24,6 @@ import {
   reducedHeroVisualVariants,
 } from "../lib/motion.js";
 
-// CATATAN: foto ini dari Unsplash. Ganti dengan foto asli klien (simpan di src/assets,
-// lalu import seperti hero-car.png). Jika tetap memakai link luar, domainnya harus
-// diizinkan di img-src pada Content-Security-Policy (public/_headers atau vercel.json).
 const ABOUT_PLACEHOLDER =
   "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=85";
 const MAP_ADDRESS =
@@ -228,7 +225,7 @@ export function HomePage() {
           <SectionHeading
             eyebrow="Cara pesan"
             title="Tiga langkah sampai mobil siap"
-            text="Pemesanan dibuat sederhana: pilih mobil, chat kami, lalu konfirmasi perjalanan Anda."
+            text="Pemesanan dibuat sederhana agar Anda bisa cepat mengonfirmasi perjalanan."
           />
           <div className="booking-steps">
             <article>
@@ -241,18 +238,17 @@ export function HomePage() {
             </article>
             <article>
               <span className="booking-steps__number">2</span>
-              <h3>Klik Pesan</h3>
+              <h3>Isi form pemesanan</h3>
               <p>
-                Anda langsung diarahkan ke WhatsApp dengan pesan yang sudah
-                berisi nama mobil pilihan Anda.
+                Masukkan nama, kontak, tujuan, tanggal, dan catatan perjalanan.
               </p>
             </article>
             <article>
               <span className="booking-steps__number">3</span>
-              <h3>Konfirmasi lewat chat</h3>
+              <h3>Kirim lewat WhatsApp</h3>
               <p>
-                Sampaikan tanggal, tujuan, dan jumlah penumpang. Kami konfirmasi
-                ketersediaan dan harganya.
+                Pesan otomatis terbentuk, lalu kirim dan konfirmasi ketersediaan
+                kepada kami.
               </p>
             </article>
           </div>

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/logo-falcha.webp';
 import {
   BUSINESS_NAME,
@@ -11,9 +11,18 @@ import { InstagramIcon } from './InstagramIcon.jsx';
 import { WhatsAppIcon } from './WhatsAppIcon.jsx';
 
 export function Footer() {
+  const location = useLocation();
+
   const scrollToTop = (event) => {
     event.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleHomeClick = (event) => {
+    if (location.pathname === '/') {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -35,7 +44,7 @@ export function Footer() {
 
           <div className="footer-links">
             <h3>Navigasi</h3>
-            <Link to="/">Beranda</Link>
+            <Link to="/" onClick={handleHomeClick}>Beranda</Link>
             <Link to="/katalog">Katalog Mobil</Link>
             <Link to="/" state={{ scrollTo: 'tentang' }}>Tentang Kami</Link>
             <Link to="/" state={{ scrollTo: 'cara-pesan' }}>Cara Pesan</Link>
