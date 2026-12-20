@@ -77,7 +77,7 @@ export function CarCard({ car, onDetail }) {
         </div>
         <ul className="car-card__specs" aria-label={`Spesifikasi ${fullName}`}>
           <li><span>Driver</span><strong>Termasuk</strong></li>
-          <li><span>Penumpang</span><strong>{formatPassengerCapacity(car.specs.seats)}</strong></li>
+          <li><span>Kursi</span><strong>{car.specs.seats.replace('orang', 'kursi')}</strong></li>
           <li><span>Durasi</span><strong>12 jam</strong></li>
         </ul>
         <div className="car-card__actions">
