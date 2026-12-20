@@ -919,6 +919,7 @@ h3 {
 }
 
 .contact-card__map {
+  position: relative;
   min-height: 360px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -927,11 +928,46 @@ h3 {
 }
 
 .contact-card__map iframe {
+  pointer-events: none;
   width: 100%;
   height: 100%;
   min-height: 360px;
   border: 0;
   filter: saturate(0.82) contrast(1.02);
+}
+.contact-card__map-link {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.contact-card__map-link > span {
+  padding: 10px 14px;
+  border: 1px solid rgba(22, 40, 44, 0.12);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 0 4px 16px rgba(15, 35, 39, 0.2);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.contact-card__map-link:hover > span,
+.contact-card__map-link:focus-visible > span {
+  background: var(--teal-dark);
+  color: var(--white);
+}
+
+.contact-card__map-link:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -5px;
 }
 
 .footer {
@@ -1560,7 +1596,8 @@ h3 {
 
   .contact-card__map,
   .contact-card__map iframe {
-    min-height: 300px;
+      pointer-events: none;
+min-height: 300px;
   }
 
   .footer {
@@ -1649,7 +1686,6 @@ h3 {
     font-size: 13px;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

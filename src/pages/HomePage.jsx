@@ -287,6 +287,15 @@ export function HomePage() {
                   referrerPolicy="no-referrer"
                   allowFullScreen
                 />
+                <a
+                  className="contact-card__map-link"
+                  href={MAP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Buka lokasi ${BUSINESS_NAME} di Google Maps`}
+                >
+                  <span>Buka di Google Maps</span>
+                </a>
               </div>
             </div>
           </div>
