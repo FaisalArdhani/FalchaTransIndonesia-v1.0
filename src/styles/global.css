@@ -1596,8 +1596,7 @@ h3 {
 
   .contact-card__map,
   .contact-card__map iframe {
-      pointer-events: none;
-min-height: 300px;
+    min-height: 300px;
   }
 
   .footer {
