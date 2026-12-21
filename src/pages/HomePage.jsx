@@ -28,9 +28,8 @@ import {
 const MAP_ADDRESS =
   "Jl. H. Embang Jaya No. 13, RT.004/RW.003, Sukaasih, Kec. Tangerang, Kota Tangerang, Banten 15111";
 const MAP_LINK = "https://maps.app.goo.gl/QXVq3vc7EeUEQwaX8";
-const MAP_EMBED_URL = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${encodeURIComponent(
-  MAP_ADDRESS,
-)}!`;
+const MAP_EMBED_URL =
+  "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sJl.+H.+Embang+Jaya+No.+13,+RT.004/RW.003,+Sukaasih,+Kec.+Tangerang,+Kota+Tangerang,+Banten+15111!6i17!3m1!1sid!5m1!1sid";
 
 export function HomePage() {
   const reduceMotion = useReducedMotion();
@@ -293,7 +292,7 @@ export function HomePage() {
                 <iframe
                   src={MAP_EMBED_URL}
                   title={`Peta lokasi ${BUSINESS_NAME}`}
-                  loading="lazy"
+                  loading="eager"
                   allowFullScreen
                 />
                 <a
