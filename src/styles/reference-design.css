@@ -388,18 +388,25 @@ body {
 
 .about-grid__media {
   min-width: 0;
-  height: 500px;
+  height: auto;
+  aspect-ratio: 1373 / 1145;
 }
 
 .about-grid__photo {
   height: 100%;
   border-radius: 8px;
   object-fit: cover;
+  object-position: center;
 }
 
 .about-grid__badge {
   right: -22px;
   bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
   width: 150px;
   height: 150px;
   padding: 12px;
@@ -891,7 +898,7 @@ body {
   }
 
   .about-grid__media {
-    height: 340px;
+    height: auto;
     margin-right: 14px;
   }
 

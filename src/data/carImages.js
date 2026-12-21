@@ -20,9 +20,10 @@ import fortuner from '../assets/cars/Toyota Fortuner.webp';
 import pajero from '../assets/cars/Mitsubishi Pajero.webp';
 import h1 from '../assets/cars/Hyundai H1.webp';
 import voxy from '../assets/cars/Toyota Voxy.webp';
-import alphardTransformer from '../assets/cars/Toyota Alphard Transformer Gen 3.webp';
+import alphardTransformer from '../assets/cars/Toyota Alphard Transformer.webp';
 import alphardFacelift from '../assets/cars/Toyota Alphard Facelift.webp';
 import alphardHybrid from '../assets/cars/All New Toyota Alphard Hybrid.webp';
+import vellfire from '../assets/cars/Toyota Vellfire.webp';
 import hiaceCommuter from '../assets/cars/Toyota Hiace Commuter.webp';
 import hiacePremio from '../assets/cars/Toyota Hiace Premio.webp';
 import hiaceCommuterLuxury from '../assets/cars/Toyota Hiace Commuter Luxury.webp';
@@ -58,9 +59,10 @@ export const CAR_IMAGES = {
   'Mitsubishi Pajero.png': pajero,
   'Hyundai H1.png': h1,
   'Toyota Voxy.png': voxy,
-  'Toyota Alphard Transformer Gen 3.png': alphardTransformer,
+  'Toyota Alphard Transformer.png': alphardTransformer,
   'Toyota Alphard Facelift.png': alphardFacelift,
   'All New Toyota Alphard Hybrid.png': alphardHybrid,
+  'Toyota Vellfire.png': vellfire,
   'Toyota Hiace Commuter.png': hiaceCommuter,
   'Toyota Hiace Premio.png': hiacePremio,
   'Toyota Hiace Commuter Luxury.png': hiaceCommuterLuxury,
