@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { HomePage } from './pages/HomePage.jsx';
 import { Navbar } from './components/Navbar.jsx';
 import { CarModal } from './components/CarModal.jsx';
 import { ScrollManager } from './components/ScrollManager.jsx';
@@ -9,9 +10,6 @@ import {
   reducedPageVariants,
 } from './lib/motion.js';
 
-const HomePage = lazy(() =>
-  import('./pages/HomePage.jsx').then((module) => ({ default: module.HomePage })),
-);
 const CatalogPage = lazy(() =>
   import('./pages/CatalogPage.jsx').then((module) => ({
     default: module.CatalogPage,

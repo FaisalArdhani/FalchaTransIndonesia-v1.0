@@ -111,7 +111,7 @@ body {
   align-items: center;
   background:
     linear-gradient(90deg, rgba(15, 35, 39, 0.9), rgba(15, 35, 39, 0.56) 55%, rgba(15, 35, 39, 0.12)),
-    url('../assets/jendela-mobil.jpg') center 58% / cover no-repeat;
+    url('../assets/jendela-mobil.webp') center 58% / cover no-repeat;
 }
 
 .hero::before {

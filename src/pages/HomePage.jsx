@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CARS } from "../data/cars.js";
-import heroCarImage from "../assets/hero-car.png";
+import heroCarImage from "../assets/hero-car.webp";
 import aboutImage from "../assets/About.jpeg";
 import { BUSINESS_NAME, CONTACT_TEXT, EMAIL_ADDRESS } from "../config.js";
 import { CarGrid } from "../components/CarGrid.jsx";
@@ -27,9 +27,9 @@ import {
 
 const MAP_ADDRESS =
   "Jl. H. Embang Jaya No. 13, RT.004/RW.003, Sukaasih, Kec. Tangerang, Kota Tangerang, Banten 15111";
-const MAP_LINK = "https://maps.app.goo.gl/QXVq3vc7EeUEQwaX8";
+const MAP_LINK = "https://maps.app.goo.gl/TdtFzpPV1d6Yz5iX8";
 const MAP_EMBED_URL =
-  "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sJl.+H.+Embang+Jaya+No.+13,+RT.004/RW.003,+Sukaasih,+Kec.+Tangerang,+Kota+Tangerang,+Banten+15111!6i17!3m1!1sid!5m1!1sid";
+  "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3966.6844651897027!2d106.6372149!3d-6.1729839!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f9861a687cf1%3A0x3d987ce0c7180250!2sFalcha%20Trans%20Indonesia!5e0!3m2!1sid!2sid!4v1798006878440!5m2!1sid!2sid";
 
 export function HomePage() {
   const reduceMotion = useReducedMotion();
@@ -292,7 +292,8 @@ export function HomePage() {
                 <iframe
                   src={MAP_EMBED_URL}
                   title={`Peta lokasi ${BUSINESS_NAME}`}
-                  loading="eager"
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
                 <a
