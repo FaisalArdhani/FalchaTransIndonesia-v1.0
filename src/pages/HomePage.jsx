@@ -14,6 +14,7 @@ import { SectionHeading } from "../components/SectionHeading.jsx";
 import { ScrollReveal } from "../components/ScrollReveal.jsx";
 import { WhatsAppIcon } from "../components/WhatsAppIcon.jsx";
 import { EmailIcon } from "../components/EmailIcon.jsx";
+import { TestimonialSection } from "../components/TestimonialSection.jsx";
 import { buildContactWaLink } from "../utils/whatsapp.js";
 import {
   heroContainerVariants,
@@ -262,6 +263,8 @@ export function HomePage() {
             </article>
           </div>
         </ScrollReveal>
+
+        <TestimonialSection />
 
         <ScrollReveal className="dark-section" id="kontak" delay={0.08}>
           <div className="contact">
