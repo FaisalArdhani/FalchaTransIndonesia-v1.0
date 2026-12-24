@@ -8,7 +8,7 @@ import { PageMeta } from '../components/PageMeta.jsx';
 import { SectionHeading } from '../components/SectionHeading.jsx';
 import { searchCars } from '../utils/cars.js';
 
-const CATEGORIES = ['Semua', 'City Car', 'MPV', 'SUV'];
+const CATEGORIES = ['Semua', 'City Car', 'MPV', 'SUV', 'Electric'];
 
 export function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();

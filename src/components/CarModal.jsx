@@ -112,7 +112,6 @@ export function CarModal({ car, onClose, returnFocusRef }) {
             <tbody>
               <tr><th>Unit mobil</th><td>Termasuk</td></tr>
               <tr><th>Driver</th><td>Termasuk</td></tr>
-              <tr><th>Bahan bakar</th><td>{car.specs.fuel}</td></tr>
               <tr><th>Penumpang</th><td>{formatPassengerCapacity(car.specs.seats)}</td></tr>
               <tr><th>Bagasi</th><td>{car.specs.luggage}</td></tr>
               <tr><th>Fasilitas</th><td>{car.specs.features.join(', ')}</td></tr>

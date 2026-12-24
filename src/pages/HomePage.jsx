@@ -30,12 +30,22 @@ const MAP_ADDRESS =
 const MAP_LINK = "https://maps.app.goo.gl/TdtFzpPV1d6Yz5iX8";
 const MAP_EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3966.6844651897027!2d106.6372149!3d-6.1729839!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f9861a687cf1%3A0x3d987ce0c7180250!2sFalcha%20Trans%20Indonesia!5e0!3m2!1sid!2sid!4v1798006878440!5m2!1sid!2sid";
+const FEATURED_CAR_IDS = [
+  'toyota-alphard-hybrid-gen-4',
+  'toyota-hiace-commuter-14',
+  'toyota-innova-zenix-g',
+  'toyota-avanza-2022-2026',
+  'toyota-innova-reborn-facelift',
+  'toyota-agya',
+];
 
 export function HomePage() {
   const reduceMotion = useReducedMotion();
   const [selectedCar, setSelectedCar] = useState(null);
   const returnFocusRef = useRef(null);
-  const featured = CARS.filter((car) => car.featured).slice(0, 4);
+  const featured = FEATURED_CAR_IDS
+    .map((id) => CARS.find((car) => car.id === id))
+    .filter(Boolean);
 
   const openDetail = (car, event) => {
     returnFocusRef.current = event.currentTarget;
@@ -147,7 +157,7 @@ export function HomePage() {
               }
             >
               <span>Pilih kategori</span>
-              {["City Car", "MPV", "SUV"].map((category) => (
+              {["City Car", "MPV", "SUV", "Electric"].map((category) => (
                 <Link
                   key={category}
                   to={`/katalog?kategori=${encodeURIComponent(category)}`}

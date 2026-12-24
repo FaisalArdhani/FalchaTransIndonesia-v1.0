@@ -892,6 +892,26 @@ body {
     height: 15px;
   }
 
+  .car-grid .car-card__specs {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin: 12px 0;
+    padding: 8px 0;
+  }
+
+  .car-grid .car-card__specs li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    text-align: left;
+  }
+
+  .car-grid .car-card__specs span,
+  .car-grid .car-card__specs strong {
+    white-space: nowrap;
+  }
+
   .about-grid {
     grid-template-columns: 1fr;
     gap: 42px;
