@@ -52,8 +52,10 @@ export function CatalogPage() {
   return (
     <>
       <PageMeta
-        title="Katalog Mobil | Falcha Trans Indonesia"
-        description="Cari dan filter mobil rental Falcha Trans Indonesia berdasarkan kategori, nama, dan harga."
+        title="Katalog Mobil Rental + Driver | Falcha Trans Indonesia"
+        description="Lihat pilihan mobil rental Falcha Trans Indonesia untuk Tangerang dan Jabodetabek. Bandingkan kategori, kapasitas, dan harga sewa dengan driver."
+        path="/katalog"
+        image={cars[0]?.image}
       />
       <main id="main-content" className="catalog-page">
         <header className="catalog-page__header">

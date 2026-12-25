@@ -7,6 +7,7 @@ export function NotFoundPage() {
       <PageMeta
         title="Halaman Tidak Ditemukan | Falcha Trans Indonesia"
         description="Halaman yang Anda cari tidak ditemukan."
+        noIndex
       />
       <main id="main-content" className="not-found">
         <p>404</p>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://falcha-trans.com/sitemap.xml

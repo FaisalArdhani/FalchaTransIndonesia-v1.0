@@ -56,8 +56,10 @@ export function HomePage() {
   return (
     <>
       <PageMeta
-        title="Falcha Trans Indonesia | Rental Mobil"
-        description="Lihat pilihan mobil rental Falcha Trans Indonesia dan tanyakan ketersediaannya melalui WhatsApp."
+        title="Rental Mobil Tangerang & Jabodetabek | Falcha Trans Indonesia"
+        description="Sewa mobil dengan driver untuk area Tangerang dan Jabodetabek. Pilih unit, cek harga, dan tanyakan ketersediaan ke Falcha Trans Indonesia."
+        path="/"
+        image={heroCarImage}
       />
       <main id="main-content">
         <motion.section
