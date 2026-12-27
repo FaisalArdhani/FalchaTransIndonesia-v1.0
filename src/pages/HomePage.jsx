@@ -59,7 +59,7 @@ export function HomePage() {
         title="Rental Mobil Tangerang & Jabodetabek | Falcha Trans Indonesia"
         description="Sewa mobil dengan driver untuk area Tangerang dan Jabodetabek. Pilih unit, cek harga, dan tanyakan ketersediaan ke Falcha Trans Indonesia."
         path="/"
-        image={heroCarImage}
+        image={aboutImage}
       />
       <main id="main-content">
         <motion.section

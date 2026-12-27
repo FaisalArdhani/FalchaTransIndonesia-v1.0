@@ -1,6 +1,7 @@
 import { AnimatePresence } from 'motion/react';
 import { useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import aboutImage from '../assets/About.jpeg';
 import { CARS } from '../data/cars.js';
 import { CarGrid } from '../components/CarGrid.jsx';
 import { CarModal } from '../components/CarModal.jsx';
@@ -55,7 +56,7 @@ export function CatalogPage() {
         title="Katalog Mobil Rental + Driver | Falcha Trans Indonesia"
         description="Lihat pilihan mobil rental Falcha Trans Indonesia untuk Tangerang dan Jabodetabek. Bandingkan kategori, kapasitas, dan harga sewa dengan driver."
         path="/katalog"
-        image={cars[0]?.image}
+        image={aboutImage}
       />
       <main id="main-content" className="catalog-page">
         <header className="catalog-page__header">

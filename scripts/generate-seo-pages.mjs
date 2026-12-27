@@ -8,8 +8,8 @@ const ASSETS_DIR = join(DIST_DIR, 'assets');
 const indexPath = join(DIST_DIR, 'index.html');
 const indexHtml = await readFile(indexPath, 'utf8');
 const files = await readdir(ASSETS_DIR);
-const heroImage = files.find((file) => /^hero-car-.+\.(webp|png|jpe?g)$/i.test(file));
-const heroImageUrl = heroImage ? `${SITE_URL}/assets/${encodeURIComponent(heroImage)}` : undefined;
+const aboutImage = files.find((file) => /^About-.+\.(webp|png|jpe?g)$/i.test(file));
+const socialImageUrl = aboutImage ? `${SITE_URL}/assets/${encodeURIComponent(aboutImage)}` : undefined;
 
 function setMeta(html, key, value, attribute = 'property') {
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -43,13 +43,13 @@ catalogHtml = catalogHtml.replace(
   /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?\s*>/i,
   `<link rel="canonical" href="${SITE_URL}/katalog" />`,
 );
-catalogHtml = addSocialImage(catalogHtml, heroImageUrl, 'Pilihan mobil rental Falcha Trans Indonesia');
+catalogHtml = addSocialImage(catalogHtml, socialImageUrl, 'Falcha Trans Indonesia');
 
 const catalogDir = join(DIST_DIR, 'katalog');
 await mkdir(catalogDir, { recursive: true });
 await writeFile(join(catalogDir, 'index.html'), catalogHtml);
 
-const homeHtml = addSocialImage(indexHtml, heroImageUrl, 'Falcha Trans Indonesia - layanan rental mobil');
+const homeHtml = addSocialImage(indexHtml, socialImageUrl, 'Falcha Trans Indonesia');
 await writeFile(indexPath, homeHtml);
 
 console.log('Generated static SEO metadata for / and /katalog.');
