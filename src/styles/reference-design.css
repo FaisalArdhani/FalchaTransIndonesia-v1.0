@@ -458,6 +458,7 @@ body {
   text-transform: uppercase;
 }
 
+.section-heading h1,
 .section-heading h2 {
   max-width: 700px;
   margin: 0;
@@ -477,6 +478,7 @@ body {
   text-align: center;
 }
 
+.section-heading--center h1,
 .section-heading--center h2 {
   margin-inline: auto;
 }
@@ -1030,6 +1032,7 @@ body {
     margin-bottom: 28px;
   }
 
+  .section-heading h1,
   .section-heading h2 {
     font-size: clamp(1.85rem, 8vw, 2.5rem);
   }

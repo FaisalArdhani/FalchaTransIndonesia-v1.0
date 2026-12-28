@@ -292,6 +292,7 @@ body {
   letter-spacing: 0.08em;
 }
 
+.section-heading h1,
 .section-heading h2 {
   line-height: 1.12;
 }

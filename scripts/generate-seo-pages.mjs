@@ -30,8 +30,8 @@ function addSocialImage(html, imageUrl, alt) {
   return setMeta(result, 'twitter:image', imageUrl, 'name');
 }
 
-const catalogTitle = 'Katalog Mobil Rental + Driver | Falcha Trans Indonesia';
-const catalogDescription = 'Lihat pilihan mobil rental Falcha Trans Indonesia untuk Tangerang dan Jabodetabek. Bandingkan kategori, kapasitas, dan harga sewa dengan driver.';
+const catalogTitle = 'Rental Mobil Tangerang + Driver | Katalog Falcha Trans';
+const catalogDescription = 'Cari rental mobil Tangerang dan Jabodetabek dengan driver. Lihat pilihan unit, kapasitas, kategori, dan tarif dari Falcha Trans Indonesia.';
 let catalogHtml = setTitle(indexHtml, catalogTitle);
 catalogHtml = setMeta(catalogHtml, 'description', catalogDescription, 'name');
 catalogHtml = setMeta(catalogHtml, 'og:title', catalogTitle);

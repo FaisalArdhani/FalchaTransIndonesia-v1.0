@@ -116,9 +116,7 @@ export function HomePage() {
                 reduceMotion ? reducedHeroItemVariants : heroItemVariants
               }
             >
-              Mobil siap jalan,
-              <br />
-              rencana tetap ringan.
+              Rental mobil Tangerang dengan driver.
             </motion.h1>
             <motion.p
               variants={
